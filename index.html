@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Đấu trường</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e6f4f1;--card:#f7fcfb;--ink:#28494f;--floor:#d5eee8;--line:#a9d6cd;--a:#ef8f7e;--b:#8c9fe8;--hp:#e3eeec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#132427;--card:#1b3034;--ink:#dcefec;--floor:#203b3e;--line:#3d6664;--hp:#2b464a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#132427;--card:#1b3034;--ink:#dcefec;--floor:#203b3e;--line:#3d6664;--hp:#2b464a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 14px Nunito,system-ui,sans-serif;padding:16px}
+main{max-width:600px;margin:auto}
+h1{font-size:22px;text-align:center;margin:0 0 12px}
+.pickers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}
+.pickers label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:800}
+select{font:700 14px Nunito,system-ui,sans-serif;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+select:disabled{opacity:.6;cursor:not-allowed}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.p{background:var(--card);border-radius:18px;padding:10px}
+.head{display:flex;gap:8px;align-items:center;font-weight:800}
+.av{width:44px;height:44px;border-radius:50%;flex:none;background:var(--a) center/cover;cursor:pointer;display:grid;place-items:center;color:#fff;font-size:22px}
+.p+.p .av{background-color:var(--b)}
+.av:focus-within{outline:3px solid var(--ink)}
+.av input{position:absolute;opacity:0;width:1px;height:1px}
+.bar{height:14px;background:var(--hp);border-radius:9px;margin-top:8px;overflow:hidden;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--a);transition:width .15s}
+.p+.p .bar i{background:var(--b)}
+.bar i.sh{background:#f5c95c!important;height:5px}
+.bar.sm{height:7px;margin-top:4px}
+.bar.sm i{background:#f5c95c!important}
+.info{font-size:12px;margin-top:4px;min-height:34px}
+canvas{width:100%;aspect-ratio:1;margin-top:12px;background:var(--floor);border:4px solid var(--line);border-radius:22px;display:block}
+.btns{display:flex;gap:8px;justify-content:center;margin-top:12px}
+button{font:800 15px Nunito,system-ui,sans-serif;border:0;border-radius:99px;padding:10px 20px;background:var(--line);color:var(--ink);cursor:pointer}
+p{text-align:center;font-size:12px}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Đấu trường</h1>
+  <div class="pickers" id="pickers">
+    <label>Nhân vật 1<select id="sel0" aria-label="Chọn nhân vật 1"></select></label>
+    <label>Nhân vật 2<select id="sel1" aria-label="Chọn nhân vật 2"></select></label>
+  </div>
+  <div class="bars" id="bars"></div>
+  <canvas id="c" width="600" height="600"></canvas>
+  <div class="btns">
+    <button id="go">Bắt đầu</button>
+    <button id="spd">Tốc độ ×1</button>
+    <button id="re">Đấu lại</button>
+  </div>
+  <p>Bấm vào hình tròn phía trên để thêm ảnh đại diện cho nhân vật.</p>
+</main>
+<script type="module" src="./game.js"></script>
+</body>
+</html>
